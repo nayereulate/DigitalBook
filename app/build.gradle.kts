@@ -37,6 +37,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // `-PsideBySide` installs a separate test copy that doesn't touch the real app's data.
+            if (project.hasProperty("sideBySide")) {
+                applicationIdSuffix = ".test"
+            }
+        }
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

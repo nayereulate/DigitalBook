@@ -26,5 +26,6 @@ class MainActivity : ComponentActivity() {
     override fun onPause() {
         super.onPause()
         viewModel.saveNow()
+        viewModel.maybeAutoBackup()
     }
 }

@@ -17,6 +17,7 @@ class LibraryRepository(context: Context) {
     private val notebooksDir = File(context.filesDir, "notebooks").apply { mkdirs() }
     private val libraryFile = File(context.filesDir, "library.json")
     private val legacyFile = File(context.filesDir, "notebook.json")
+    private val stickersFile = File(context.filesDir, "stickers.json")
     private val json = Json { ignoreUnknownKeys = true }
 
     fun loadLibrary(): LibraryDto {
@@ -42,6 +43,15 @@ class LibraryRepository(context: Context) {
 
     fun saveNotebookContent(id: String, content: NotebookContentDto) {
         File(notebooksDir, "$id.json").writeText(json.encodeToString(content))
+    }
+
+    fun loadStickers(): StickerLibraryDto {
+        if (!stickersFile.exists()) return StickerLibraryDto()
+        return runCatching { json.decodeFromString<StickerLibraryDto>(stickersFile.readText()) }.getOrDefault(StickerLibraryDto())
+    }
+
+    fun saveStickers(library: StickerLibraryDto) {
+        stickersFile.writeText(json.encodeToString(library))
     }
 
     fun deleteNotebookContent(id: String) {
